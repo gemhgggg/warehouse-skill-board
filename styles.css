@@ -577,3 +577,20 @@ button:disabled { cursor: wait; opacity: .58; }
   .group-card { transition: transform .18s ease, box-shadow .18s ease; }
   .group-card:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(13,43,74,.16); }
 }
+
+
+.mini-matrix {
+  container-type: inline-size;
+  --row-height: max(30px, 1.875rem);
+  max-height: calc(27px + 10 * var(--row-height));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #91aac1 #edf2f6;
+  scroll-padding-top: 25px;
+}
+.mini-header { position: sticky; top: 0; z-index: 1; }
+.mini-row { min-height: var(--row-height); }
+.employee-label { line-height: 1.25; }
+.mini-header, .mini-row { grid-template-columns: minmax(0, 1fr) auto; }
+.mini-scale, .dot-grid { grid-auto-columns: clamp(10px, 3.6cqw, 14px); gap: clamp(1px, .75cqw, 3px); }
+.dot-grid .skill-dot { width: min(12px, 100%); height: auto; aspect-ratio: 1; }
